@@ -3,9 +3,12 @@ import { render, screen } from "@testing-library/react";
 import NotificationBadge from "../components/NotificationBadge";
 
 describe("NotificationBadge", () => {
-  it("should render nothing when notificationCount is 0", () => {
+  it("should render only the bell icon without a badge when notificationCount is 0", () => {
     const { container } = render(<NotificationBadge notificationCount={0} />);
-    expect(container.innerHTML).toBe("");
+    const svgIcon = container.querySelector("svg[data-testid='NotificationsIcon']");
+    expect(svgIcon).not.toBeNull();
+    const badge = container.querySelector(".MuiBadge-badge");
+    expect(badge).toBeNull();
   });
 
   it("should display the badge with the correct count for 1 notification", () => {
@@ -29,7 +32,7 @@ describe("NotificationBadge", () => {
     expect(badge).not.toBeNull();
   });
 
-  it("should not include the data-test attribute when hidden", () => {
+  it("should not include the data-test attribute when count is 0", () => {
     const { container } = render(<NotificationBadge notificationCount={0} />);
     const badge = container.querySelector("[data-test='nav-top-notifications-count']");
     expect(badge).toBeNull();
