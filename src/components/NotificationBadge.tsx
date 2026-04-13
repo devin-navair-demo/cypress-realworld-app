@@ -21,10 +21,6 @@ export interface NotificationBadgeProps {
 }
 
 const NotificationBadge: React.FC<NotificationBadgeProps> = ({ notificationCount }) => {
-  if (notificationCount === 0) {
-    return <NotificationsIcon />;
-  }
-
   return (
     <StyledBadge
       badgeContent={notificationCount}
